@@ -1,0 +1,2112 @@
+[
+ {
+  "name": "status min",
+  "verb": "status",
+  "params": {
+   "projectId": "P1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "branch": "main",
+     "ahead": 1,
+     "behind": 0,
+     "staged": [],
+     "unstaged": [],
+     "untracked": []
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "projectId": "P1"
+    }
+   }
+  ],
+  "result": {
+   "branch": "main",
+   "ahead": 1,
+   "behind": 0,
+   "staged": [],
+   "unstaged": [],
+   "untracked": []
+  },
+  "error": null
+ },
+ {
+  "name": "status folder",
+  "verb": "status",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "ok": {
+     "branch": "main",
+     "ahead": 1,
+     "behind": 0,
+     "staged": [],
+     "unstaged": [],
+     "untracked": []
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": {
+   "branch": "main",
+   "ahead": 1,
+   "behind": 0,
+   "staged": [],
+   "unstaged": [],
+   "untracked": []
+  },
+  "error": null
+ },
+ {
+  "name": "status error",
+  "verb": "status",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "err": "status failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": null,
+  "error": "status failed"
+ },
+ {
+  "name": "diff min",
+  "verb": "diff",
+  "params": {
+   "projectId": "P1",
+   "filePath": "a.txt"
+  },
+  "replies": [
+   {
+    "ok": "diff text"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_diff",
+    "args": {
+     "projectId": "P1",
+     "filePath": "a.txt"
+    }
+   }
+  ],
+  "result": "diff text",
+  "error": null
+ },
+ {
+  "name": "diff folder",
+  "verb": "diff",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePath": "a.txt"
+  },
+  "replies": [
+   {
+    "ok": "diff text"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_diff",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePath": "a.txt"
+    }
+   }
+  ],
+  "result": "diff text",
+  "error": null
+ },
+ {
+  "name": "diff error",
+  "verb": "diff",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePath": "a.txt"
+  },
+  "replies": [
+   {
+    "err": "diff failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_diff",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePath": "a.txt"
+    }
+   }
+  ],
+  "result": null,
+  "error": "diff failed"
+ },
+ {
+  "name": "commit min",
+  "verb": "commit",
+  "params": {
+   "projectId": "P1",
+   "message": "m"
+  },
+  "replies": [
+   {
+    "ok": "abc123"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_commit",
+    "args": {
+     "projectId": "P1",
+     "message": "m"
+    }
+   }
+  ],
+  "result": "abc123",
+  "error": null
+ },
+ {
+  "name": "commit folder",
+  "verb": "commit",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "message": "m"
+  },
+  "replies": [
+   {
+    "ok": "abc123"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_commit",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "message": "m"
+    }
+   }
+  ],
+  "result": "abc123",
+  "error": null
+ },
+ {
+  "name": "commit error",
+  "verb": "commit",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "message": "m"
+  },
+  "replies": [
+   {
+    "err": "commit failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_commit",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "message": "m"
+    }
+   }
+  ],
+  "result": null,
+  "error": "commit failed"
+ },
+ {
+  "name": "commit paths",
+  "verb": "commit",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "message": "m",
+   "paths": [
+    "a",
+    "b"
+   ]
+  },
+  "replies": [
+   {
+    "ok": "abc123"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_commit",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "message": "m",
+     "paths": [
+      "a",
+      "b"
+     ]
+    }
+   }
+  ],
+  "result": "abc123",
+  "error": null
+ },
+ {
+  "name": "log min",
+  "verb": "log",
+  "params": {
+   "projectId": "P1",
+   "skip": 0,
+   "limit": 10
+  },
+  "replies": [
+   {
+    "ok": [
+     {
+      "hash": "h"
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_log",
+    "args": {
+     "projectId": "P1",
+     "skip": 0,
+     "limit": 10
+    }
+   }
+  ],
+  "result": [
+   {
+    "hash": "h"
+   }
+  ],
+  "error": null
+ },
+ {
+  "name": "log folder",
+  "verb": "log",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "skip": 0,
+   "limit": 10
+  },
+  "replies": [
+   {
+    "ok": [
+     {
+      "hash": "h"
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_log",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "skip": 0,
+     "limit": 10
+    }
+   }
+  ],
+  "result": [
+   {
+    "hash": "h"
+   }
+  ],
+  "error": null
+ },
+ {
+  "name": "log error",
+  "verb": "log",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "skip": 0,
+   "limit": 10
+  },
+  "replies": [
+   {
+    "err": "log failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_log",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "skip": 0,
+     "limit": 10
+    }
+   }
+  ],
+  "result": null,
+  "error": "log failed"
+ },
+ {
+  "name": "log allBranches",
+  "verb": "log",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "skip": 5,
+   "limit": 20,
+   "allBranches": true
+  },
+  "replies": [
+   {
+    "ok": []
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_log",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "skip": 5,
+     "limit": 20,
+     "allBranches": true
+    }
+   }
+  ],
+  "result": [],
+  "error": null
+ },
+ {
+  "name": "logCommitFiles min",
+  "verb": "logCommitFiles",
+  "params": {
+   "projectId": "P1",
+   "commitHash": "h"
+  },
+  "replies": [
+   {
+    "ok": [
+     "a",
+     "b"
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_log_commit_files",
+    "args": {
+     "projectId": "P1",
+     "commitHash": "h"
+    }
+   }
+  ],
+  "result": [
+   "a",
+   "b"
+  ],
+  "error": null
+ },
+ {
+  "name": "logCommitFiles folder",
+  "verb": "logCommitFiles",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "commitHash": "h"
+  },
+  "replies": [
+   {
+    "ok": [
+     "a",
+     "b"
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_log_commit_files",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "commitHash": "h"
+    }
+   }
+  ],
+  "result": [
+   "a",
+   "b"
+  ],
+  "error": null
+ },
+ {
+  "name": "logCommitFiles error",
+  "verb": "logCommitFiles",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "commitHash": "h"
+  },
+  "replies": [
+   {
+    "err": "logCommitFiles failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_log_commit_files",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "commitHash": "h"
+    }
+   }
+  ],
+  "result": null,
+  "error": "logCommitFiles failed"
+ },
+ {
+  "name": "diffCommit min",
+  "verb": "diffCommit",
+  "params": {
+   "projectId": "P1",
+   "commitHash": "h",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": "d"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_diff_commit",
+    "args": {
+     "projectId": "P1",
+     "commitHash": "h",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": "d",
+  "error": null
+ },
+ {
+  "name": "diffCommit folder",
+  "verb": "diffCommit",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "commitHash": "h",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": "d"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_diff_commit",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "commitHash": "h",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": "d",
+  "error": null
+ },
+ {
+  "name": "diffCommit error",
+  "verb": "diffCommit",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "commitHash": "h",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "err": "diffCommit failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_diff_commit",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "commitHash": "h",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": "diffCommit failed"
+ },
+ {
+  "name": "branches min",
+  "verb": "branches",
+  "params": {
+   "projectId": "P1"
+  },
+  "replies": [
+   {
+    "ok": [
+     {
+      "name": "main"
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_branches",
+    "args": {
+     "projectId": "P1"
+    }
+   }
+  ],
+  "result": [
+   {
+    "name": "main"
+   }
+  ],
+  "error": null
+ },
+ {
+  "name": "branches folder",
+  "verb": "branches",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "ok": [
+     {
+      "name": "main"
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_branches",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": [
+   {
+    "name": "main"
+   }
+  ],
+  "error": null
+ },
+ {
+  "name": "branches error",
+  "verb": "branches",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "err": "branches failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_branches",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": null,
+  "error": "branches failed"
+ },
+ {
+  "name": "createBranch min",
+  "verb": "createBranch",
+  "params": {
+   "projectId": "P1",
+   "name": "b"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_create_branch",
+    "args": {
+     "projectId": "P1",
+     "name": "b"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "createBranch folder",
+  "verb": "createBranch",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "name": "b"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_create_branch",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "name": "b"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "createBranch error",
+  "verb": "createBranch",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "name": "b"
+  },
+  "replies": [
+   {
+    "err": "createBranch failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_create_branch",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "name": "b"
+    }
+   }
+  ],
+  "result": null,
+  "error": "createBranch failed"
+ },
+ {
+  "name": "checkoutBranch min",
+  "verb": "checkoutBranch",
+  "params": {
+   "projectId": "P1",
+   "name": "b"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_checkout_branch",
+    "args": {
+     "projectId": "P1",
+     "name": "b"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "checkoutBranch folder",
+  "verb": "checkoutBranch",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "name": "b"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_checkout_branch",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "name": "b"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "checkoutBranch error",
+  "verb": "checkoutBranch",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "name": "b"
+  },
+  "replies": [
+   {
+    "err": "checkoutBranch failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_checkout_branch",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "name": "b"
+    }
+   }
+  ],
+  "result": null,
+  "error": "checkoutBranch failed"
+ },
+ {
+  "name": "stageFile min",
+  "verb": "stageFile",
+  "params": {
+   "projectId": "P1",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_stage_file",
+    "args": {
+     "projectId": "P1",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "stageFile folder",
+  "verb": "stageFile",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_stage_file",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "stageFile error",
+  "verb": "stageFile",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "err": "stageFile failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_stage_file",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": "stageFile failed"
+ },
+ {
+  "name": "unstageFile min",
+  "verb": "unstageFile",
+  "params": {
+   "projectId": "P1",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_unstage_file",
+    "args": {
+     "projectId": "P1",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "unstageFile folder",
+  "verb": "unstageFile",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_unstage_file",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "unstageFile error",
+  "verb": "unstageFile",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "err": "unstageFile failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_unstage_file",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": "unstageFile failed"
+ },
+ {
+  "name": "stageFiles min",
+  "verb": "stageFiles",
+  "params": {
+   "projectId": "P1",
+   "filePaths": [
+    "a",
+    "b"
+   ]
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_stage_files",
+    "args": {
+     "projectId": "P1",
+     "filePaths": [
+      "a",
+      "b"
+     ]
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "stageFiles folder",
+  "verb": "stageFiles",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePaths": [
+    "a",
+    "b"
+   ]
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_stage_files",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePaths": [
+      "a",
+      "b"
+     ]
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "stageFiles error",
+  "verb": "stageFiles",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePaths": [
+    "a",
+    "b"
+   ]
+  },
+  "replies": [
+   {
+    "err": "stageFiles failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_stage_files",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePaths": [
+      "a",
+      "b"
+     ]
+    }
+   }
+  ],
+  "result": null,
+  "error": "stageFiles failed"
+ },
+ {
+  "name": "unstageFiles min",
+  "verb": "unstageFiles",
+  "params": {
+   "projectId": "P1",
+   "filePaths": []
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_unstage_files",
+    "args": {
+     "projectId": "P1",
+     "filePaths": []
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "unstageFiles folder",
+  "verb": "unstageFiles",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePaths": []
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_unstage_files",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePaths": []
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "unstageFiles error",
+  "verb": "unstageFiles",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePaths": []
+  },
+  "replies": [
+   {
+    "err": "unstageFiles failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_unstage_files",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePaths": []
+    }
+   }
+  ],
+  "result": null,
+  "error": "unstageFiles failed"
+ },
+ {
+  "name": "contributors min",
+  "verb": "contributors",
+  "params": {
+   "projectId": "P1"
+  },
+  "replies": [
+   {
+    "ok": [
+     {
+      "name": "n",
+      "commits": 2
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_contributors",
+    "args": {
+     "projectId": "P1"
+    }
+   }
+  ],
+  "result": [
+   {
+    "name": "n",
+    "commits": 2
+   }
+  ],
+  "error": null
+ },
+ {
+  "name": "contributors folder",
+  "verb": "contributors",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "ok": [
+     {
+      "name": "n",
+      "commits": 2
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_contributors",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": [
+   {
+    "name": "n",
+    "commits": 2
+   }
+  ],
+  "error": null
+ },
+ {
+  "name": "contributors error",
+  "verb": "contributors",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "err": "contributors failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_contributors",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": null,
+  "error": "contributors failed"
+ },
+ {
+  "name": "activity min",
+  "verb": "activity",
+  "params": {
+   "projectId": "P1"
+  },
+  "replies": [
+   {
+    "ok": [
+     {
+      "date": "2026-01-01",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_activity",
+    "args": {
+     "projectId": "P1"
+    }
+   }
+  ],
+  "result": [
+   {
+    "date": "2026-01-01",
+    "count": 1
+   }
+  ],
+  "error": null
+ },
+ {
+  "name": "activity folder",
+  "verb": "activity",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "ok": [
+     {
+      "date": "2026-01-01",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_activity",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": [
+   {
+    "date": "2026-01-01",
+    "count": 1
+   }
+  ],
+  "error": null
+ },
+ {
+  "name": "activity error",
+  "verb": "activity",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "err": "activity failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_activity",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": null,
+  "error": "activity failed"
+ },
+ {
+  "name": "fileAtRef min",
+  "verb": "fileAtRef",
+  "params": {
+   "projectId": "P1",
+   "refSpec": "HEAD",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": "content"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_file_at_ref",
+    "args": {
+     "projectId": "P1",
+     "refSpec": "HEAD",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": "content",
+  "error": null
+ },
+ {
+  "name": "fileAtRef folder",
+  "verb": "fileAtRef",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "refSpec": "HEAD",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": "content"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_file_at_ref",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "refSpec": "HEAD",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": "content",
+  "error": null
+ },
+ {
+  "name": "fileAtRef error",
+  "verb": "fileAtRef",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "refSpec": "HEAD",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "err": "fileAtRef failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_file_at_ref",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "refSpec": "HEAD",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": "fileAtRef failed"
+ },
+ {
+  "name": "fileContent min",
+  "verb": "fileContent",
+  "params": {
+   "projectId": "P1",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": "content"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_file_content",
+    "args": {
+     "projectId": "P1",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": "content",
+  "error": null
+ },
+ {
+  "name": "fileContent folder",
+  "verb": "fileContent",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "ok": "content"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_file_content",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": "content",
+  "error": null
+ },
+ {
+  "name": "fileContent error",
+  "verb": "fileContent",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "filePath": "f"
+  },
+  "replies": [
+   {
+    "err": "fileContent failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_file_content",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "filePath": "f"
+    }
+   }
+  ],
+  "result": null,
+  "error": "fileContent failed"
+ },
+ {
+  "name": "setRemote min",
+  "verb": "setRemote",
+  "params": {
+   "projectId": "P1",
+   "url": "git@x:y.git"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_set_remote",
+    "args": {
+     "projectId": "P1",
+     "url": "git@x:y.git"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "setRemote folder",
+  "verb": "setRemote",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "url": "git@x:y.git"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_set_remote",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "url": "git@x:y.git"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "setRemote error",
+  "verb": "setRemote",
+  "params": {
+   "projectId": "P1",
+   "folderPath": "/repo",
+   "url": "git@x:y.git"
+  },
+  "replies": [
+   {
+    "err": "setRemote failed"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_set_remote",
+    "args": {
+     "projectId": "P1",
+     "folderPath": "/repo",
+     "url": "git@x:y.git"
+    }
+   }
+  ],
+  "result": null,
+  "error": "setRemote failed"
+ },
+ {
+  "name": "checkPath true",
+  "verb": "checkPath",
+  "params": {
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "ok": true
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_check_path",
+    "args": {
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": true,
+  "error": null
+ },
+ {
+  "name": "checkPath false",
+  "verb": "checkPath",
+  "params": {
+   "folderPath": "/nope"
+  },
+  "replies": [
+   {
+    "ok": false
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_check_path",
+    "args": {
+     "folderPath": "/nope"
+    }
+   }
+  ],
+  "result": false,
+  "error": null
+ },
+ {
+  "name": "checkPath error",
+  "verb": "checkPath",
+  "params": {
+   "folderPath": "/nope"
+  },
+  "replies": [
+   {
+    "err": "denied"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_check_path",
+    "args": {
+     "folderPath": "/nope"
+    }
+   }
+  ],
+  "result": null,
+  "error": "denied"
+ },
+ {
+  "name": "initPath",
+  "verb": "initPath",
+  "params": {
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_init_path",
+    "args": {
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": null,
+  "error": null
+ },
+ {
+  "name": "initPath error",
+  "verb": "initPath",
+  "params": {
+   "folderPath": "/repo"
+  },
+  "replies": [
+   {
+    "err": "exists"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_git_init_path",
+    "args": {
+     "folderPath": "/repo"
+    }
+   }
+  ],
+  "result": null,
+  "error": "exists"
+ },
+ {
+  "name": "ctx rootPath",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "name": "Repo",
+     "configJson": "{\"rootPath\":\"/r\"}"
+    }
+   },
+   {
+    "ok": {
+     "branch": "main",
+     "ahead": 2,
+     "behind": 1,
+     "staged": [
+      1
+     ],
+     "unstaged": [
+      1,
+      2
+     ],
+     "untracked": []
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   },
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "folderPath": "/r"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Name:** Repo\n- **Root path:** `/r`\n\n- **Branch:** `main`\n- **Ahead/Behind:** 2 / 1\n- **Staged:** 1\n- **Unstaged:** 2\n- **Untracked:** 0\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx folderPath",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "name": "Repo",
+     "configJson": "{\"folderPath\":\"/f\"}"
+    }
+   },
+   {
+    "ok": {
+     "branch": "main",
+     "ahead": 2,
+     "behind": 1,
+     "staged": [
+      1
+     ],
+     "unstaged": [
+      1,
+      2
+     ],
+     "untracked": []
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   },
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "folderPath": "/f"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Name:** Repo\n- **Root path:** `/f`\n\n- **Branch:** `main`\n- **Ahead/Behind:** 2 / 1\n- **Staged:** 1\n- **Unstaged:** 2\n- **Untracked:** 0\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx empty rootPath",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "name": "Repo",
+     "configJson": "{\"rootPath\":\"\",\"folderPath\":\"/f\"}"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Name:** Repo\n- **Root path:** _(unresolved)_\n\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx null rootPath",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "name": "Repo",
+     "configJson": "{\"rootPath\":null,\"folderPath\":\"/f\"}"
+    }
+   },
+   {
+    "ok": {}
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   },
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "folderPath": "/f"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Name:** Repo\n- **Root path:** `/f`\n\n- **Staged:** 0\n- **Unstaged:** 0\n- **Untracked:** 0\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx bad json",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "name": "Repo",
+     "configJson": "bad"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Name:** Repo\n- **Root path:** _(unresolved)_\n\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx json null",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "name": "Repo",
+     "configJson": "null"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Name:** Repo\n- **Root path:** _(unresolved)_\n\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx bare",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Root path:** _(unresolved)_\n\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx not found",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Root path:** _(unresolved)_\n\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx get error",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "err": "boom"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Root path:** _(unresolved)_\n\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx status error",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "configJson": "{\"rootPath\":\"/r\"}"
+    }
+   },
+   {
+    "err": "git broke"
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   },
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "folderPath": "/r"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Root path:** `/r`\n\n_(unable to read git status)_\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx status null",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "configJson": "{\"rootPath\":\"/r\"}"
+    }
+   },
+   {
+    "ok": null
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   },
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "folderPath": "/r"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Root path:** `/r`\n\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx status partial",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "configJson": "{\"rootPath\":\"/r\"}"
+    }
+   },
+   {
+    "ok": {
+     "branch": null,
+     "ahead": 3,
+     "staged": "x",
+     "unstaged": null
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   },
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "folderPath": "/r"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Root path:** `/r`\n\n- **Ahead/Behind:** 3 / 0\n- **Staged:** 0\n- **Unstaged:** 0\n- **Untracked:** 0\n"
+  },
+  "error": null
+ },
+ {
+  "name": "ctx status behind only",
+  "verb": "getResourceContext",
+  "params": {
+   "resourceId": "R1"
+  },
+  "replies": [
+   {
+    "ok": {
+     "id": "R1",
+     "configJson": "{\"rootPath\":\"/r\"}"
+    }
+   },
+   {
+    "ok": {
+     "behind": 4
+    }
+   }
+  ],
+  "calls": [
+   {
+    "cmd": "cmd_get_resource",
+    "args": {
+     "id": "R1"
+    }
+   },
+   {
+    "cmd": "cmd_git_status",
+    "args": {
+     "folderPath": "/r"
+    }
+   }
+  ],
+  "result": {
+   "markdown": "# Git Repository\n\n- **Resource:** `R1`\n- **Root path:** `/r`\n\n- **Ahead/Behind:** 0 / 4\n- **Staged:** 0\n- **Unstaged:** 0\n- **Untracked:** 0\n"
+  },
+  "error": null
+ }
+]

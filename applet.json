@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": 2,
+  "runtime": "portable",
+  "id": "@rightplace/git",
+  "version": "0.2.2",
+  "package": {
+    "sdkVersion": "^0.1.0",
+    "minHostVersion": "1.0.0-rc.20",
+    "publisher": {
+      "name": "RightPlace"
+    },
+    "requiresPlatformApi": {
+      "methods": 1
+    }
+  },
+  "name": "Git",
+  "author": "RightPlace Team",
+  "icon": "GitBranch",
+  "color": "#f97316",
+  "category": "Infrastructure",
+  "description": "Git UI — status, diff, log, branches, commits, push/pull/fetch, contributors. Cp'd ProjectGitPage from host; one component drives both project-level (availableAsUtil) and resource-level rendering via propFolderPath. Engine stays in core (git/commands.rs).",
+  "agent_instruction": "Read and mutate a Git working tree bound to a git_repo resource. Read-only verbs: status, log, diff, branches, contributors, activity, file content (current or at a commit), checkPath. Write verbs: stage / unstage individual or batched files, create branches. Execute verbs (mutate working tree or repo): checkoutBranch, commit, setRemote, initPath. Destructive verbs (checkoutBranch, commit, setRemote, initPath) ship `defaultEnabled: false` — agents must request user opt-in before invoking. The applet's UI also drives push/pull/fetch through the host's git/commands.rs engine, but those are not exposed as agent-callable tools today. Resource configJson carries `rootPath` (the working tree path); engine commands receive `folderPath` derived from that.",
+  "published": true,
+  "availableAsUtil": {
+    "pathSegment": "git",
+    "label": "Git",
+    "noSession": true
+  },
+  "defaultTabType": "git",
+  "resourceTypes": [
+    "git_repo"
+  ],
+  "scopes": [
+    "lifecycle:resources",
+    "git:read",
+    "git:write",
+    "git:execute",
+    "events:emit",
+    "resources:read",
+    "system:sidecar"
+  ],
+  "categories": [
+    {
+      "id": "status",
+      "label": "Status"
+    },
+    {
+      "id": "commits",
+      "label": "Commits"
+    },
+    {
+      "id": "branches",
+      "label": "Branches"
+    },
+    {
+      "id": "remotes",
+      "label": "Remotes"
+    },
+    {
+      "id": "working-tree",
+      "label": "Working Tree"
+    },
+    {
+      "id": "system",
+      "label": "System"
+    },
+    {
+      "id": "events",
+      "label": "Events"
+    }
+  ],
+  "methods": [
+    {
+      "name": "@rightplace/git.health",
+      "category": "system",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Liveness probe for git sidecar registration. Returns ok + applet id + sidecar pid + node version + timestamp. No params required.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "appletId": {
+            "type": "string"
+          },
+          "pid": {
+            "type": "integer"
+          },
+          "nodeVersion": {
+            "type": "string"
+          },
+          "serverTs": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ok",
+          "appletId",
+          "pid",
+          "nodeVersion",
+          "serverTs"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata",
+        "health"
+      ]
+    },
+    {
+      "name": "@rightplace/git.getResourceContext",
+      "category": "system",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Custom `rprp context resource` body for a git_repo resource — root path + branch + working-tree summary.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "object",
+        "properties": {
+          "markdown": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata",
+        "context"
+      ]
+    },
+    {
+      "name": "@rightplace/git.status",
+      "category": "status",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Git status for a project repo.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.diff",
+      "category": "working-tree",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Unified diff for one file vs. its HEAD.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "filePath"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "string"
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.commit",
+      "category": "commits",
+      "permission": "git:write",
+      "defaultEnabled": false,
+      "description": "Stage paths (or all changes) and create a commit with the given message. Returns the new commit hash.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "string"
+      },
+      "tags": [
+        "kind:action",
+        "safety:destructive"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.log",
+      "category": "commits",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Commit history with skip/limit + optional allBranches.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "skip": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "allBranches": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "projectId",
+          "skip",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.logCommitFiles",
+      "category": "commits",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "List file paths touched by a specific commit.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "commitHash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "commitHash"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.diffCommit",
+      "category": "commits",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Unified diff for one file at a given commit.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "commitHash": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "commitHash",
+          "filePath"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "string"
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.branches",
+      "category": "branches",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "List local + remote-tracking branches.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.createBranch",
+      "category": "branches",
+      "permission": "git:write",
+      "defaultEnabled": true,
+      "description": "Create a new branch (without checking it out).",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.checkoutBranch",
+      "category": "branches",
+      "permission": "git:write",
+      "defaultEnabled": false,
+      "description": "Check out an existing branch.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:destructive"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.stageFile",
+      "category": "working-tree",
+      "permission": "git:write",
+      "defaultEnabled": true,
+      "description": "Add a single file to the index.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "filePath"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.unstageFile",
+      "category": "working-tree",
+      "permission": "git:write",
+      "defaultEnabled": true,
+      "description": "Remove a single file from the index.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "filePath"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.stageFiles",
+      "category": "working-tree",
+      "permission": "git:write",
+      "defaultEnabled": true,
+      "description": "Stage multiple files in one call.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "filePaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "filePaths"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.unstageFiles",
+      "category": "working-tree",
+      "permission": "git:write",
+      "defaultEnabled": true,
+      "description": "Unstage multiple files in one call.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "filePaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "filePaths"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.contributors",
+      "category": "commits",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Aggregate contributor stats (commits per author).",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.activity",
+      "category": "commits",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Commit-count-per-day series for the contribution heatmap.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.fileAtRef",
+      "category": "commits",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Read a file's content at a given git ref (commit hash / HEAD).",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "refSpec": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "refSpec",
+          "filePath"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.fileContent",
+      "category": "working-tree",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Read the working-tree content of a file.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "filePath"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "string"
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.setRemote",
+      "category": "remotes",
+      "permission": "git:write",
+      "defaultEnabled": false,
+      "description": "Set or update the origin remote URL.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:destructive"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.checkPath",
+      "category": "status",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Return true if the given folder is a git repo.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "folderPath"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {
+        "type": "boolean"
+      },
+      "tags": [
+        "kind:getter",
+        "safety:read-only",
+        "metadata"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.initPath",
+      "category": "status",
+      "permission": "git:write",
+      "defaultEnabled": false,
+      "description": "Initialize a new git repo at the given folder.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "folderPath"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:destructive"
+      ],
+      "scope": "global"
+    }
+  ],
+  "tools": [
+    "@rightplace/git.health",
+    "@rightplace/git.status",
+    "@rightplace/git.diff",
+    "@rightplace/git.commit",
+    "@rightplace/git.log",
+    "@rightplace/git.logCommitFiles",
+    "@rightplace/git.diffCommit",
+    "@rightplace/git.branches",
+    "@rightplace/git.createBranch",
+    "@rightplace/git.checkoutBranch",
+    "@rightplace/git.stageFile",
+    "@rightplace/git.unstageFile",
+    "@rightplace/git.stageFiles",
+    "@rightplace/git.unstageFiles",
+    "@rightplace/git.contributors",
+    "@rightplace/git.activity",
+    "@rightplace/git.fileAtRef",
+    "@rightplace/git.fileContent",
+    "@rightplace/git.setRemote",
+    "@rightplace/git.checkPath",
+    "@rightplace/git.initPath"
+  ],
+  "toolVersion": "2026-05-08-100000",
+  "events": {
+    "publishes": [],
+    "subscribes": []
+  },
+  "outboundUrl": [],
+  "folderTemplate": "rightplace/git/{slug}",
+  "addForm": {
+    "fields": [
+      {
+        "id": "mode",
+        "type": "radio",
+        "key": "mode",
+        "label": "Mode",
+        "options": [
+          {
+            "value": "init",
+            "label": "Init new repo"
+          },
+          {
+            "value": "clone",
+            "label": "Clone existing"
+          },
+          {
+            "value": "attach",
+            "label": "Point at existing folder"
+          }
+        ],
+        "defaultValue": "init"
+      },
+      {
+        "id": "rootPath",
+        "type": "rp-folder-picker",
+        "key": "rootPath",
+        "label": "Folder",
+        "placeholder": "Choose Folder"
+      },
+      {
+        "id": "remoteUrl",
+        "type": "url",
+        "key": "remoteUrl",
+        "label": "Remote URL (clone only)",
+        "placeholder": "https://github.com/owner/repo.git"
+      },
+      {
+        "id": "name-env",
+        "type": "rp-name-env",
+        "key": "_meta",
+        "label": ""
+      }
+    ]
+  },
+  "frontend": {
+    "entry": "dist/index.js",
+    "mount": "mount"
+  },
+  "widgetPanels": [
+    {
+      "id": "git-widget",
+      "label": "Git",
+      "iconName": "GitBranch",
+      "matchType": "git",
+      "exportName": "WidgetPanel",
+      "order": 20
+    }
+  ],
+  "skills": [
+    {
+      "id": "commit-changes",
+      "title": "Commit Changes",
+      "description": "Stage selected files and create a commit on the current branch. Mutates repo history — `@rightplace/git.commit` ships `defaultEnabled: false` and the agent must request the user's explicit opt-in before invoking.",
+      "path": "skills/commit-changes.md",
+      "requires": [
+        {
+          "method": "@rightplace/git.commit"
+        },
+        {
+          "method": "@rightplace/git.status"
+        },
+        {
+          "method": "@rightplace/git.stageFile"
+        },
+        {
+          "method": "@rightplace/git.stageFiles"
+        }
+      ]
+    },
+    {
+      "id": "inspect-commit-log",
+      "title": "Inspect the Commit Log",
+      "description": "Read the git_repo resource's commit history (entire repo or a single branch) and drill into individual commits — file lists, diffs, file content at a ref. Read-only.",
+      "path": "skills/inspect-commit-log.md",
+      "requires": [
+        {
+          "method": "@rightplace/git.fileAtRef"
+        }
+      ]
+    },
+    {
+      "id": "manage-branches",
+      "title": "Manage Branches",
+      "description": "List, create, and switch branches in a git_repo resource. `@rightplace/git.checkoutBranch` is destructive (mutates working tree) — ships `defaultEnabled: false`.",
+      "path": "skills/manage-branches.md",
+      "requires": [
+        {
+          "method": "@rightplace/git.checkoutBranch"
+        },
+        {
+          "method": "@rightplace/git.status"
+        }
+      ]
+    },
+    {
+      "id": "view-git-status",
+      "title": "View Git Status",
+      "description": "Snapshot a git_repo resource's working-tree state — current branch, ahead/behind, staged/unstaged/untracked files. Read-only.",
+      "path": "skills/view-git-status.md",
+      "requires": [
+        {
+          "method": "@rightplace/git.commit"
+        },
+        {
+          "method": "@rightplace/git.status"
+        },
+        {
+          "method": "@rightplace/git.diffCommit"
+        }
+      ]
+    }
+  ],
+  "portable": {
+    "profile": "portable-wasm-v1",
+    "methodsEntry": "dist/methods.wasm",
+    "commands": [
+      "cmd_get_resource",
+      "cmd_git_activity",
+      "cmd_git_branches",
+      "cmd_git_check_path",
+      "cmd_git_checkout_branch",
+      "cmd_git_commit",
+      "cmd_git_contributors",
+      "cmd_git_create_branch",
+      "cmd_git_diff",
+      "cmd_git_diff_commit",
+      "cmd_git_file_at_ref",
+      "cmd_git_file_content",
+      "cmd_git_init_path",
+      "cmd_git_log",
+      "cmd_git_log_commit_files",
+      "cmd_git_set_remote",
+      "cmd_git_stage_file",
+      "cmd_git_stage_files",
+      "cmd_git_status",
+      "cmd_git_unstage_file",
+      "cmd_git_unstage_files"
+    ]
+  }
+}
