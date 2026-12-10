@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "runtime": "portable",
   "id": "@rightplace/git",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "package": {
     "sdkVersion": "^0.1.0",
     "minHostVersion": "1.0.0-rc.20",
@@ -37,7 +37,12 @@
     "git:execute",
     "events:emit",
     "resources:read",
-    "system:sidecar"
+    "system:sidecar",
+    "git:remote",
+    "resources:write",
+    "projects:read",
+    "fs:local:read",
+    "external:open"
   ],
   "categories": [
     {
@@ -842,6 +847,32 @@
         "safety:destructive"
       ],
       "scope": "global"
+    },
+    {
+      "name": "@rightplace/git.call",
+      "category": "system",
+      "permission": "git:read",
+      "defaultEnabled": true,
+      "description": "Runs one git operation for the page (status, log, diff, commit, branches, push, pull and the rest) on the given folder or project.",
+      "handler": "backend",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "verb": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "verb"
+        ]
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action"
+      ]
     }
   ],
   "tools": [
@@ -928,8 +959,7 @@
       "id": "git-widget",
       "label": "Git",
       "iconName": "GitBranch",
-      "matchType": "git",
-      "exportName": "WidgetPanel",
+      "matchType": "git_repo",
       "order": 20
     }
   ],
@@ -999,29 +1029,6 @@
   ],
   "portable": {
     "profile": "portable-wasm-v1",
-    "methodsEntry": "dist/methods.wasm",
-    "commands": [
-      "cmd_get_resource",
-      "cmd_git_activity",
-      "cmd_git_branches",
-      "cmd_git_check_path",
-      "cmd_git_checkout_branch",
-      "cmd_git_commit",
-      "cmd_git_contributors",
-      "cmd_git_create_branch",
-      "cmd_git_diff",
-      "cmd_git_diff_commit",
-      "cmd_git_file_at_ref",
-      "cmd_git_file_content",
-      "cmd_git_init_path",
-      "cmd_git_log",
-      "cmd_git_log_commit_files",
-      "cmd_git_set_remote",
-      "cmd_git_stage_file",
-      "cmd_git_stage_files",
-      "cmd_git_status",
-      "cmd_git_unstage_file",
-      "cmd_git_unstage_files"
-    ]
+    "methodsEntry": "dist/methods.wasm"
   }
 }
