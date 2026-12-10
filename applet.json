@@ -871,7 +871,8 @@
       },
       "returnsSchema": {},
       "tags": [
-        "kind:action"
+        "kind:action",
+        "safety:destructive"
       ]
     }
   ],
