@@ -1,0 +1,21 @@
+{
+  "appletId": "@rightplace/git",
+  "current": "0.3.0",
+  "packageId": "rightplace.git",
+  "schema": 1,
+  "versions": {
+    "0.3.0": {
+      "commit": "dcae52a2b5a908d1115774b834345db8ac6db70e",
+      "crateSet": "1.93.0-2",
+      "file": "0.3.0/rightplace.git-0.3.0.rpbundle.zip",
+      "kit": {
+        "digest": "00c6225c21ec2f9c29b897ba51a6a35ed98b013579d905921cef73a950d98f7e",
+        "version": "0.1.0"
+      },
+      "minHostVersion": "1.0.0-rc.20",
+      "sha256": "bf3fb315b65a5d11c542daf69197641a759bd213f27c7bb4313c069439b2b484",
+      "signed": true,
+      "size": 199827
+    }
+  }
+}
