@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "runtime": "portable",
   "id": "@rightplace/git",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "package": {
     "sdkVersion": "^0.1.0",
     "minHostVersion": "1.0.0-rc.20",
@@ -21,11 +21,6 @@
   "description": "Git UI — status, diff, log, branches, commits, push/pull/fetch, contributors. Cp'd ProjectGitPage from host; one component drives both project-level (availableAsUtil) and resource-level rendering via propFolderPath. Engine stays in core (git/commands.rs).",
   "agent_instruction": "Read and mutate a Git working tree bound to a git_repo resource. Read-only verbs: status, log, diff, branches, contributors, activity, file content (current or at a commit), checkPath. Write verbs: stage / unstage individual or batched files, create branches. Execute verbs (mutate working tree or repo): checkoutBranch, commit, setRemote, initPath. Destructive verbs (checkoutBranch, commit, setRemote, initPath) ship `defaultEnabled: false` — agents must request user opt-in before invoking. The applet's UI also drives push/pull/fetch through the host's git/commands.rs engine, but those are not exposed as agent-callable tools today. Resource configJson carries `rootPath` (the working tree path); engine commands receive `folderPath` derived from that.",
   "published": true,
-  "availableAsUtil": {
-    "pathSegment": "git",
-    "label": "Git",
-    "noSession": true
-  },
   "defaultTabType": "git",
   "resourceTypes": [
     "git_repo"
