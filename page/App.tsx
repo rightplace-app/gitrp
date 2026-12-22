@@ -45,7 +45,7 @@ export function repositoryFolder(tabPath: string | undefined): string | undefine
 //   that field directly.
 export default function App({ ctx }: Props) {
   const projectId = (ctx as unknown as { projectId?: string }).projectId;
-  const openedFolder = repositoryFolder(ctx.tabPath);
+  const openedFolder = repositoryFolder((ctx as unknown as { tabPath?: string }).tabPath);
   const [resourceFolderPath, setResourceFolderPath] = useState<string | undefined>(
     openedFolder ?? (ctx as unknown as { resourceFolderPath?: string }).resourceFolderPath,
   );

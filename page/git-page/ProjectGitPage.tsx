@@ -51,6 +51,7 @@ import { DiffCodeEditor } from "@rightplace/code-editor";
 import { computeGraph, type GraphNode } from "./gitGraph";
 import { GraphColumn, GRAPH_ROW_HEIGHT } from "./GraphColumn";
 import { loadGitStatus as cachedLoadGitStatus } from "./gitStatusCache";
+import { WorktreesPanel, type GitWorktree } from "./WorktreesPanel";
 import { commitContext, fileContext, pullRequestPage, type RepositoryPlace } from "./gitContext";
 
 /** The repository on this page, for what its rows say when they are dragged onto a chat. */
@@ -148,7 +149,7 @@ interface GitHubUser {
 }
 
 type GitOp = "init" | "commit" | "push" | "pull" | "sync" | "fetch" | null;
-type SidebarView = "changes" | "history" | "tags";
+type SidebarView = "changes" | "history" | "tags" | "worktrees";
 
 type HistorySegment =
   | { type: "commits"; items: GitCommitEntry[]; startOffset: number }
@@ -524,6 +525,17 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
       setTagsLoading(false);
     }
   }, [projectId, propFolderPath]);
+
+  // The repository's worktrees; none on a RightPlace without them, and then the tab is not there.
+  const [worktrees, setWorktrees] = useState<GitWorktree[]>([]);
+  const isRepository = gitStatus?.initialized === true;
+  const loadWorktrees = useCallback(async () => {
+    if (!isRepository) { setWorktrees([]); return; }
+    const list = await invoke<GitWorktree[]>("cmd_git_worktrees", { projectId, ...(propFolderPath ? { folderPath: propFolderPath } : {}) }).catch(() => []);
+    setWorktrees(list ?? []);
+    if (!list?.length) setSidebarView((view) => (view === "worktrees" ? "changes" : view));
+  }, [isRepository, projectId, propFolderPath]);
+  useEffect(() => { void loadWorktrees(); }, [loadWorktrees]);
 
   // Load history when switching to history tab
   useEffect(() => {
@@ -1295,7 +1307,7 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
 
         {/* Refresh */}
         <button
-          onClick={() => loadGitStatus({ force: true })}
+          onClick={() => { void loadGitStatus({ force: true }); void loadWorktrees(); }}
           disabled={busy}
           className="page-git__refresh flex items-center justify-center w-4 h-4 rounded opacity-70 hover:opacity-100 hover:bg-foreground/[0.06] disabled:opacity-70"
         >
@@ -1331,6 +1343,7 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
                 },
                 { value: "history", label: <span className="capitalize">history</span> },
                 { value: "tags", label: <span className="capitalize">tags</span> },
+                ...(worktrees.length ? [{ value: "worktrees" as const, label: <span className="capitalize">worktrees</span> }] : []),
               ]}
             />
           </div>
@@ -1389,6 +1402,9 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
                 }}
                 tagMap={tagMap}
               />
+            )}
+            {sidebarView === "worktrees" && (
+              <WorktreesPanel worktrees={worktrees} repository={{ projectId, ...fp }} here={effectiveFolderPath || undefined} onChanged={() => void loadWorktrees()} />
             )}
             {sidebarView === "tags" && (
               <TagsPanel

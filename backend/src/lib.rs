@@ -269,7 +269,7 @@ fn call(ctx: &Ctx, params: Value) -> R {
         "status", "diff", "log", "logCommitFiles", "diffCommit", "branches", "contributors", "activity", "fileAtRef",
         "fileContent", "checkPath", "ignoredPaths", "tags", "searchLog", "commitPosition", "commit", "createBranch",
         "checkoutBranch", "stageFile", "stageFiles", "unstageFile", "unstageFiles", "setRemote", "createTag", "initPath",
-        "push", "pull", "fetch", "clone",
+        "push", "pull", "fetch", "clone", "worktrees", "compare", "addWorktree", "removeWorktree", "lockWorktree",
     ];
     let verb = params.get("verb").and_then(Value::as_str).unwrap_or_default();
     if !VERBS.contains(&verb) {
