@@ -310,7 +310,12 @@ function FileStatusIcon({ status }: { status: string }) {
 
 /* ── Page ───────────────────────────────────────────────────────── */
 
-export default function ProjectGitPage({ projectId: propProjectId, folderPath: propFolderPath }: { projectId?: string; folderPath?: string } = {}) {
+export default function ProjectGitPage({ projectId: propProjectId, folderPath: propFolderPath, openFile }: {
+  projectId?: string;
+  folderPath?: string;
+  /** The changed file to show first, by its path in the repository. */
+  openFile?: string;
+} = {}) {
   const ctx = useMaybeAppletCtx();
   const params = useTabParams<{ projectId: string }>();
   const projectId = propProjectId ?? params.projectId;
@@ -337,7 +342,7 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
   const [cloneOpen, setCloneOpen] = useState(false);
 
   // Diff viewer state
-  const [selectedFilePath, setSelectedFilePath] = useState<string | null>(null);
+  const [selectedFilePath, setSelectedFilePath] = useState<string | null>(openFile ?? null);
   const [selectedCommitHash, setSelectedCommitHash] = useState<string | null>(null);
   const [diffViewMode, setDiffViewMode] = useState<DiffViewMode>("inline");
   const [originalContent, setOriginalContent] = useState<string | null>(null);
@@ -1781,6 +1786,16 @@ function VirtualizedFileList({
     estimateSize: () => FILE_ROW_HEIGHT,
     overscan: 12,
   });
+
+  // The file already chosen when the list appears is brought into view once; a click later
+  // is on a row that is in view.
+  const placed = useRef(false);
+  useEffect(() => {
+    if (!scroller || placed.current) return;
+    placed.current = true;
+    const index = uniqueFiles.findIndex((file) => file.path === selectedFilePath);
+    if (index >= 0) virt.scrollToIndex(index, { align: "auto" });
+  }, [scroller, uniqueFiles, selectedFilePath, virt]);
 
   return (
     <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto">

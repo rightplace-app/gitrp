@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { AppletCtx } from "@rightplace/applet-sdk/v2";
 import { invoke } from "./host.js";
+import { repositoryView } from "./repositoryView.js";
 
 import ProjectGitPage from "./git-page/ProjectGitPage";
 import { AppletCtxProvider } from "./compat/appletCtx.js";
@@ -23,13 +24,6 @@ interface ResourceRow {
   configJson?: string;
 }
 
-/** The folder of a view opened on a repository without a Resource: `repository?folder=<path>`. */
-export function repositoryFolder(tabPath: string | undefined): string | undefined {
-  const [view, query] = (tabPath ?? "").split("?", 2);
-  if (view !== "repository") return undefined;
-  return new URLSearchParams(query ?? "").get("folder") || undefined;
-}
-
 // Resource-level git tab — renders the cp'd ProjectGitPage with
 // resource folderPath piped through. ProjectGitPage handles both
 // project- and resource-scoped rendering via propFolderPath.
@@ -45,7 +39,7 @@ export function repositoryFolder(tabPath: string | undefined): string | undefine
 //   that field directly.
 export default function App({ ctx }: Props) {
   const projectId = (ctx as unknown as { projectId?: string }).projectId;
-  const openedFolder = repositoryFolder((ctx as unknown as { tabPath?: string }).tabPath);
+  const { folder: openedFolder, file: openedFile } = repositoryView((ctx as unknown as { tabPath?: string }).tabPath);
   const [resourceFolderPath, setResourceFolderPath] = useState<string | undefined>(
     openedFolder ?? (ctx as unknown as { resourceFolderPath?: string }).resourceFolderPath,
   );
@@ -100,6 +94,7 @@ export default function App({ ctx }: Props) {
         <ProjectGitPage
           projectId={projectId || ctx.resourceId}
           folderPath={resourceFolderPath}
+          openFile={openedFile}
         />
       </TabParamsProvider>
     </AppletCtxProvider>
