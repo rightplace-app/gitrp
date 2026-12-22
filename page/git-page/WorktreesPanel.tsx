@@ -70,8 +70,8 @@ export function WorktreesPanel({ worktrees, repository, here, onChanged }: {
               data-rp-id={w.name} data-rp-type="git.worktree" data-rp-label={w.name}>
               <GitFork size={13} className="mt-1 shrink-0 opacity-70" />
               <div className="page-git__worktree-text min-w-0 flex-1" title={w.path}>
-                <div className="page-git__worktree-name truncate font-medium">{w.name}{current ? " (shown here)" : ""}</div>
-                <div className="page-git__worktree-state truncate opacity-70">{w.branch ? `${w.branch} · ` : ""}{state}</div>
+                <div className="page-git__worktree-name truncate font-medium">{w.name}</div>
+                <div className="page-git__worktree-state truncate opacity-70">{[current ? "Shown here" : null, state, w.branch].filter(Boolean).join(" · ")}</div>
                 {w.locked && (
                   <div className="page-git__worktree-lock flex min-w-0 items-center gap-1 opacity-70">
                     <Lock size={10} className="shrink-0" /><span className="truncate">{w.lockReason ?? "Locked"}</span>
