@@ -37,7 +37,9 @@
     "resources:write",
     "projects:read",
     "fs:local:read",
-    "external:open"
+    "external:open",
+    "context_ids:create",
+    "clipboard:write"
   ],
   "categories": [
     {

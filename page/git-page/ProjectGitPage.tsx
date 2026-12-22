@@ -44,11 +44,46 @@ import {
   Tag,
   Search,
   GitGraph,
+  Copy,
+  X,
 } from "lucide-react";
 import { DiffCodeEditor } from "@rightplace/code-editor";
 import { computeGraph, type GraphNode } from "./gitGraph";
 import { GraphColumn, GRAPH_ROW_HEIGHT } from "./GraphColumn";
 import { loadGitStatus as cachedLoadGitStatus } from "./gitStatusCache";
+import { commitContext, fileContext, pullRequestPage, type RepositoryPlace } from "./gitContext";
+
+/** The repository on this page, for what its rows say when they are dragged onto a chat. */
+const RepositoryContext = React.createContext<RepositoryPlace>({});
+const MAIN_BRANCHES = ["main", "master"];
+
+/** Copies a row's context for an agent: the same rpid that dragging the row onto a chat gives. */
+function CopyContext({ recipe }: { recipe: string }) {
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+  const copy = async () => {
+    const { sdk } = gitCtx() as unknown as {
+      sdk: { contextIds?: { create(input: unknown): Promise<{ rpid: string }> }; clipboard?: { write(text: string): Promise<void> } };
+    };
+    try {
+      const input = JSON.parse(recipe) as { title: string };
+      const { rpid } = await sdk.contextIds!.create({ ...input, reuse: true });
+      await sdk.clipboard!.write(`“${input.title}” (${rpid}, read it with \`rprp context ${rpid}\`)`);
+      setResult("copied");
+    } catch (error) {
+      console.warn("[git] copy context failed", error);
+      setResult("failed");
+    }
+    window.setTimeout(() => setResult(null), 1500);
+  };
+  const label = result === "copied" ? "Copied" : result === "failed" ? "Could not copy" : "Copy context for an agent";
+  return (
+    <button type="button" aria-label={label} title={label}
+      className={`page-git__copy-context shrink-0 items-center justify-center w-5 h-5 rounded hover:bg-foreground/10 ${result ? "flex" : "hidden group-hover:flex"}`}
+      onClick={(event) => { event.stopPropagation(); void copy(); }}>
+      {result === "copied" ? <Check size={12} /> : result === "failed" ? <X size={12} /> : <Copy size={12} />}
+    </button>
+  );
+}
 
 type DiffViewMode = "inline" | "side-by-side";
 
@@ -1082,7 +1117,12 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
 
   const showCommitDetail = sidebarView === "history" && selectedCommit !== null;
 
+  // A pushed branch can become a pull request on its host; there is nothing to propose from the main branch.
+  const pullRequest = gitStatus.hasRemote && gitStatus.ahead === 0 && gitStatus.branch && !MAIN_BRANCHES.includes(gitStatus.branch)
+    ? pullRequestPage(gitStatus.remoteUrl, gitStatus.branch) : null;
+
   return (
+    <RepositoryContext.Provider value={{ folderPath: effectiveFolderPath || undefined, projectId: projectId || undefined }}>
     <div className="page-git absolute inset-0 flex flex-col bg-background">
       {/* ── Toolbar ──────────────────────────────────────────── */}
       <div className="page-git__toolbar icon-tab-bar shrink-0 flex items-center px-2 gap-1.5 border-b-[0.5px] border-header-border select-none">
@@ -1243,6 +1283,13 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
               <CloudDownload size={11} />
             )}
             {syncLabel.label}
+          </Button>
+        )}
+
+        {pullRequest && (
+          <Button size="sm" variant="outline" className="page-git__pull-request h-6" title={`Opens ${pullRequest.host} in your browser`}
+            onClick={() => { void gitCtx().sdk.openExternal?.(pullRequest.url); }}>
+            Open {pullRequest.name}
           </Button>
         )}
 
@@ -1487,14 +1534,17 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
                       return (
                         <div
                           key={filePath}
-                          className={`page-git__commit-file-item flex items-center gap-1.5 px-2.5 py-1 cursor-pointer border-b-[0.5px] border-foreground/[0.04] hover:bg-foreground/[0.04] ${
+                          className={`page-git__commit-file-item group flex items-center gap-1.5 px-2.5 py-1 cursor-pointer border-b-[0.5px] border-foreground/[0.04] hover:bg-foreground/[0.04] ${
                             isSelected ? "bg-primary/[0.08]" : ""
                           }`}
+                          data-rp-id={filePath} data-rp-type="file" data-rp-label={filePath}
+                          data-rp-context={fileContext({ folderPath: effectiveFolderPath || undefined, projectId: projectId || undefined }, { path: filePath, status: "modified" }, selectedCommit!)}
                           onClick={() => handleSelectCommitFile(selectedCommit!, filePath)}
                         >
                           <span className="page-git__commit-file-path truncate flex-1" title={filePath}>
                             {truncateMiddle(filePath)}
                           </span>
+                          <CopyContext recipe={fileContext({ folderPath: effectiveFolderPath || undefined, projectId: projectId || undefined }, { path: filePath, status: "modified" }, selectedCommit!)} />
                         </div>
                       );
                     })}
@@ -1548,6 +1598,7 @@ export default function ProjectGitPage({ projectId: propProjectId, folderPath: p
         }
       />
     </div>
+    </RepositoryContext.Provider>
   );
 }
 
@@ -1706,6 +1757,7 @@ function VirtualizedFileList({
   onStageFile,
   onUnstageFile,
 }: VirtualizedFileListProps) {
+  const repository = React.useContext(RepositoryContext);
   const { scroller, scrollRef } = useScrollAreaViewport();
   const virt = useVirtualizer({
     count: uniqueFiles.length,
@@ -1742,6 +1794,7 @@ function VirtualizedFileList({
                 right: 0,
                 transform: `translateY(${vi.start}px)`,
               }}
+              data-rp-id={file.path} data-rp-type="file" data-rp-label={file.path} data-rp-context={fileContext(repository, file)}
               onClick={() => onSelectFile(file.path)}
             >
               <GitCheckbox
@@ -1761,6 +1814,7 @@ function VirtualizedFileList({
                 )}
                 <span className="page-git__file-name truncate min-w-0">{fileName}</span>
               </span>
+              <CopyContext recipe={fileContext(repository, file)} />
               <FileStatusIcon status={file.status} />
             </div>
           );
@@ -2121,6 +2175,7 @@ function VirtualizedHistoryList(props: VirtualizedHistoryListProps) {
     expandingDown, expandingUp, setExpandingDown, setExpandingUp, relativeTime,
   } = props;
 
+  const repository = React.useContext(RepositoryContext);
   const { scroller, onInit, scrollRef } = useScrollAreaViewport();
 
   // Flatten segments + gaps + load-more into a single row stream for the
@@ -2163,10 +2218,11 @@ function VirtualizedHistoryList(props: VirtualizedHistoryListProps) {
     return (
       <div
         ref={isSelected ? selectedCommitRef : undefined}
-        className={`page-git__history-row flex items-center gap-2.5 px-3 cursor-pointer border-b border-foreground/[0.08] hover:bg-foreground/[0.04] ${
+        className={`page-git__history-row group flex items-center gap-2.5 px-3 cursor-pointer border-b border-foreground/[0.08] hover:bg-foreground/[0.04] ${
           isSelected ? "bg-primary/[0.08]" : ""
         }`}
         style={showGraph ? { height: GRAPH_ROW_HEIGHT } : { paddingTop: '0.875rem', paddingBottom: '0.875rem' }}
+        data-rp-id={commit.hash} data-rp-type="git.commit" data-rp-label={commit.message} data-rp-context={commitContext(repository, commit)}
         onClick={() => onSelectCommit(commit.hash)}
       >
         {graphNode && <GraphColumn node={graphNode} globalMaxLane={globalMaxLane} />}
@@ -2188,6 +2244,7 @@ function VirtualizedHistoryList(props: VirtualizedHistoryListProps) {
             <span className="tabular-nums shrink-0">{relativeTime(commit.timestamp)}</span>
           </div>
         </div>
+        <CopyContext recipe={commitContext(repository, commit)} />
         {tagMap.get(commit.hash) && (
           <div className="page-git__history-tags shrink-0 flex flex-col items-end gap-0.5">
             {tagMap.get(commit.hash)!.map((tagName) => (
@@ -2249,9 +2306,10 @@ function VirtualizedHistoryList(props: VirtualizedHistoryListProps) {
             <div
               key={commit.hash}
               ref={isSelected ? selectedCommitRef : undefined}
-              className={`page-git__history-row flex items-start gap-2.5 px-3 py-3 cursor-pointer border-b border-foreground/[0.08] hover:bg-foreground/[0.04] ${
+              className={`page-git__history-row group flex items-start gap-2.5 px-3 py-3 cursor-pointer border-b border-foreground/[0.08] hover:bg-foreground/[0.04] ${
                 isSelected ? "bg-primary/[0.08]" : ""
               }`}
+              data-rp-id={commit.hash} data-rp-type="git.commit" data-rp-label={commit.message} data-rp-context={commitContext(repository, commit)}
               onClick={() => onSelectCommit(commit.hash)}
             >
               <CommitAvatar
@@ -2272,6 +2330,7 @@ function VirtualizedHistoryList(props: VirtualizedHistoryListProps) {
                   <span className="tabular-nums shrink-0">{relativeTime(commit.timestamp)}</span>
                 </div>
               </div>
+              <CopyContext recipe={commitContext(repository, commit)} />
               {tagMap.get(commit.hash) && (
                 <div className="page-git__history-tags shrink-0 flex flex-col items-end gap-0.5 mt-0.5">
                   {tagMap.get(commit.hash)!.map((tagName) => (
