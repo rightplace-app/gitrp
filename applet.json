@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "runtime": "portable",
   "id": "@rightplace/git",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "package": {
     "sdkVersion": "^0.1.0",
     "minHostVersion": "1.0.0-rc.20",
@@ -850,6 +850,7 @@
       "defaultEnabled": true,
       "description": "Runs one git operation for the page (status, log, diff, commit, branches, push, pull and the rest) on the given folder or project.",
       "handler": "backend",
+      "scope": "global",
       "paramsSchema": {
         "type": "object",
         "properties": {

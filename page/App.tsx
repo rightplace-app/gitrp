@@ -23,6 +23,13 @@ interface ResourceRow {
   configJson?: string;
 }
 
+/** The folder of a view opened on a repository without a Resource: `repository?folder=<path>`. */
+export function repositoryFolder(tabPath: string | undefined): string | undefined {
+  const [view, query] = (tabPath ?? "").split("?", 2);
+  if (view !== "repository") return undefined;
+  return new URLSearchParams(query ?? "").get("folder") || undefined;
+}
+
 // Resource-level git tab — renders the cp'd ProjectGitPage with
 // resource folderPath piped through. ProjectGitPage handles both
 // project- and resource-scoped rendering via propFolderPath.
@@ -38,8 +45,9 @@ interface ResourceRow {
 //   that field directly.
 export default function App({ ctx }: Props) {
   const projectId = (ctx as unknown as { projectId?: string }).projectId;
+  const openedFolder = repositoryFolder(ctx.tabPath);
   const [resourceFolderPath, setResourceFolderPath] = useState<string | undefined>(
-    (ctx as unknown as { resourceFolderPath?: string }).resourceFolderPath,
+    openedFolder ?? (ctx as unknown as { resourceFolderPath?: string }).resourceFolderPath,
   );
 
   // Bundle's compat useViewState reads via a registered backend; wire
@@ -64,7 +72,7 @@ export default function App({ ctx }: Props) {
   // have no real resource row.
   useEffect(() => {
     const rid = ctx.resourceId;
-    if (!rid || rid.startsWith("tool:")) return;
+    if (openedFolder || !rid || rid.startsWith("tool:")) return;
     let cancelled = false;
     void (async () => {
       try {
@@ -80,7 +88,7 @@ export default function App({ ctx }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [ctx.resourceId]);
+  }, [ctx.resourceId, openedFolder]);
 
   const tabParams: Record<string, string> = {};
   if (projectId) tabParams.projectId = projectId;
