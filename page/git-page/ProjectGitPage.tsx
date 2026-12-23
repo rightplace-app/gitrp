@@ -52,6 +52,7 @@ import { computeGraph, type GraphNode } from "./gitGraph";
 import { GraphColumn, GRAPH_ROW_HEIGHT } from "./GraphColumn";
 import { loadGitStatus as cachedLoadGitStatus } from "./gitStatusCache";
 import { WorktreesPanel, type GitWorktree } from "./WorktreesPanel";
+import { useIsDark } from "./useIsDark";
 import { commitContext, fileContext, pullRequestPage, type RepositoryPlace } from "./gitContext";
 
 /** The repository on this page, for what its rows say when they are dragged onto a chat. */
@@ -2602,6 +2603,7 @@ function DiffViewer({
   modifiedContent: string | null;
   contentLoading: boolean;
 }) {
+  const dark = useIsDark();
   return (
     <>
       {/* Diff header */}
@@ -2648,7 +2650,7 @@ function DiffViewer({
           modified={modifiedContent ?? ""}
           mode={diffViewMode}
           language={detectLanguage(filePath)}
-          theme="vs-dark"
+          theme={dark ? "vs-dark" : "vs"}
           filePath={filePath}
         />
       )}
