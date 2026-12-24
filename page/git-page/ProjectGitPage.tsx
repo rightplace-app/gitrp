@@ -44,9 +44,9 @@ import {
   Tag,
   Search,
   GitGraph,
-  Copy,
-  X,
+    X,
 } from "lucide-react";
+import { CopyContextIcon } from "./CopyContextIcon";
 import { DiffCodeEditor } from "@rightplace/code-editor";
 import { computeGraph, type GraphNode } from "./gitGraph";
 import { GraphColumn, GRAPH_ROW_HEIGHT } from "./GraphColumn";
@@ -82,7 +82,7 @@ function CopyContext({ recipe }: { recipe: string }) {
     <button type="button" aria-label={label} title={label}
       className={`page-git__copy-context shrink-0 items-center justify-center w-5 h-5 rounded hover:bg-foreground/10 ${result ? "flex" : "hidden group-hover:flex"}`}
       onClick={(event) => { event.stopPropagation(); void copy(); }}>
-      {result === "copied" ? <Check size={12} /> : result === "failed" ? <X size={12} /> : <Copy size={12} />}
+      {result === "copied" ? <Check size={12} /> : result === "failed" ? <X size={12} /> : <CopyContextIcon size={12} />}
     </button>
   );
 }
