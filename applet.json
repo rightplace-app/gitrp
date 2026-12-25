@@ -965,8 +965,8 @@
   "skills": [
     {
       "id": "commit-changes",
-      "title": "Commit Changes",
-      "description": "Stage selected files and create a commit on the current branch. Mutates repo history — `@rightplace/git.commit` ships `defaultEnabled: false` and the agent must request the user's explicit opt-in before invoking.",
+      "title": "Commit my code changes",
+      "description": "Stages the files you choose and records a git commit on the current branch, with your approval; it does not push. Use for \"commit this with message fix login\", \"save my changes to git\", \"make a commit of these two files\".",
       "path": "skills/commit-changes.md",
       "requires": [
         {
@@ -985,8 +985,8 @@
     },
     {
       "id": "inspect-commit-log",
-      "title": "Inspect the Commit Log",
-      "description": "Read the git_repo resource's commit history (entire repo or a single branch) and drill into individual commits — file lists, diffs, file content at a ref. Read-only.",
+      "title": "Look through git commit history",
+      "description": "Shows past commits, who made them, which files and lines changed and how a file looked earlier. Use for \"what changed last week?\", \"show the latest commits\", \"who has been working on this repo?\".",
       "path": "skills/inspect-commit-log.md",
       "requires": [
         {
@@ -996,8 +996,8 @@
     },
     {
       "id": "manage-branches",
-      "title": "Manage Branches",
-      "description": "List, create, and switch branches in a git_repo resource. `@rightplace/git.checkoutBranch` is destructive (mutates working tree) — ships `defaultEnabled: false`.",
+      "title": "List, create or switch git branches",
+      "description": "Shows the branches of a repository, makes a new one or checks out another. Use for \"what branches do we have?\", \"create a branch for the new feature\", \"switch back to main\".",
       "path": "skills/manage-branches.md",
       "requires": [
         {
@@ -1010,8 +1010,8 @@
     },
     {
       "id": "view-git-status",
-      "title": "View Git Status",
-      "description": "Snapshot a git_repo resource's working-tree state — current branch, ahead/behind, staged/unstaged/untracked files. Read-only.",
+      "title": "See which files are uncommitted",
+      "description": "Shows the current git branch, how far ahead or behind it is, and staged, changed and new files, read-only. Use for \"what have I changed?\", \"am I behind main?\", \"what's staged right now?\".",
       "path": "skills/view-git-status.md",
       "requires": [
         {
