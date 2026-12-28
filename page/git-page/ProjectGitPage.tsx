@@ -171,13 +171,16 @@ const AVATAR_COLORS = [
   { bg: "#dc2626", fg: "#fff" }, // red
 ];
 
+/** A person is a square with round corners, never a circle: that is an agent. */
+const avatarCorner = (size: number) => Math.min(10, Math.round(size * 0.22));
+
 function nameColor(name: string) {
   let h = 0;
   for (let i = 0; i < name.length; i++) h = ((h << 5) - h + name.charCodeAt(i)) | 0;
   return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length];
 }
 
-function InitialCircle({
+function InitialSquare({
   text,
   size,
   className = "",
@@ -198,7 +201,7 @@ function InitialCircle({
         flexShrink: 0,
         width: size,
         height: size,
-        borderRadius: "50%",
+        borderRadius: avatarCorner(size),
         fontSize: Math.max(8, Math.round(size * 0.45)),
         fontWeight: 600,
         lineHeight: 1,
@@ -222,7 +225,7 @@ function GitHubAvatar({
   size?: number;
   className?: string;
 }) {
-  const fallback = <InitialCircle text={login} size={size} className={className} />;
+  const fallback = <InitialSquare text={login} size={size} className={className} />;
   if (!avatarUrl) return fallback;
   return (
     <RemoteMedia
@@ -232,7 +235,7 @@ function GitHubAvatar({
       alt={login}
       width={size}
       height={size}
-      className={`shrink-0 rounded-full object-cover ${className}`}
+      className={`shrink-0 rounded object-cover ${className}`}
       fallback={fallback}
     />
   );
@@ -248,7 +251,7 @@ function CommitAvatar({
   size?: number;
   className?: string;
 }) {
-  return <InitialCircle text={name} size={size} className={className} />;
+  return <InitialSquare text={name} size={size} className={className} />;
 }
 
 /* ── Inline checkbox (consistent cross-platform) ───────────────── */

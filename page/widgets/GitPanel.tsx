@@ -488,7 +488,7 @@ function ContributorsSection({ totalCommits, projectId, folderPath, cacheKey, re
         const pct = totalCommits > 0 ? Math.round((c.commits / totalCommits) * 100) : 0;
         return (
           <div key={c.email || c.name} className="widget-git__contributor flex items-center gap-2 py-1 px-3">
-            <div className="widget-git__contributor-avatar w-5 h-5 rounded-full bg-foreground/[0.08] flex items-center justify-center font-medium shrink-0">
+            <div className="widget-git__contributor-avatar w-5 h-5 rounded bg-foreground/[0.08] flex items-center justify-center font-medium shrink-0">
               {initial(c.name)}
             </div>
             <div className="widget-git__contributor-info flex-1 min-w-0">
